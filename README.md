@@ -6,6 +6,14 @@ An on-call engineer needs to distinguish failures, check evidence, and demonstra
 ![Live telemetry](screenshots/overview.png)
 ![Payment investigation](screenshots/investigation.png)
 
+## Temporary live demo on Render
+
+[Deploy on Render](https://render.com/deploy?repo=https://github.com/akashgm7/sentinel)
+
+Sign in to Render, grant access to this repository if prompted, and review the Blueprint. It requests one free Docker web service. Choose a unique, strong ENGINEER_PASSWORD in Render and confirm the plan is Free before deploying. If the direct link cannot access the repository, use New → Blueprint in the Render dashboard and select this repository on main. After the service becomes Live, open the URL Render assigns, select Engineer, and enter that password. Click Run Live Incident Demo and follow the investigation through approval and verification.
+
+The web address is publicly reachable. Passwordless login is disabled on Render. Only use synthetic test data. The free instance can sleep and SQLite history can disappear on restart or redeployment. The model stays offline. Do not add provider keys to this deployment. Delete the service from Render after the test. Local setup instructions below apply only to the private Docker version.
+
 ## Windows 11 quick start
 1. Install Docker Desktop with WSL 2 support. Start Docker Desktop in Linux containers mode. Extract the ZIP. Open PowerShell in the folder containing start.ps1.
 2. Run the following command. The first build requires Internet access and generates a private .env if absent.

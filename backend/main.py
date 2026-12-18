@@ -104,6 +104,9 @@ def admin(role=Depends(editor)):
     return role
 
 
+render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+
+
 @app.middleware("http")
 async def guard(request, call_next):
     if request.headers.get("host", "").split(":")[0] not in (
@@ -111,6 +114,7 @@ async def guard(request, call_next):
         "127.0.0.1",
         "testserver",
         "app",
+        render_host,
     ):
         return Response(status_code=400)
     if request.method != "GET" and request.headers.get("x-sentinel") != "1":
@@ -140,7 +144,7 @@ def prometheus():
     return Response(generate_latest(), media_type="text/plain")
 
 
-demo = os.getenv("DEMO_LOGIN", "1") == "1"
+demo = not render_host and os.getenv("DEMO_LOGIN", "1") == "1"
 attempts = {}
 
 
@@ -169,7 +173,7 @@ async def login(body: Login, r: Request, response: Response):
         httponly=True,
         samesite="strict",
         max_age=3600,
-        secure=r.url.scheme == "https",
+        secure=bool(render_host) or r.url.scheme == "https",
     )
     audit(body.role, "Signed in")
     return body.role

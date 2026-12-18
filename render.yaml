@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sentinel
+    runtime: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: DATABASE_URL
+        value: sqlite:////tmp/sentinel.db
+      - key: PROVIDER
+        value: offline
+      - key: DEMO_LOGIN
+        value: "0"
+      - key: ENGINEER_PASSWORD
+        sync: false
