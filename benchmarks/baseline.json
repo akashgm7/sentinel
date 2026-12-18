@@ -1,0 +1,31 @@
+{
+  "cases": 60,
+  "known": 48,
+  "top1": 0.7708333333333334,
+  "top3": 0.7708333333333334,
+  "recall_at_4": 0.7708333333333334,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "false_positive_rate": 0.0,
+  "citation_validity": 1.0,
+  "unsupported_signal_rate": 0.0,
+  "abstention": 1.0,
+  "mean_ms": 2.151,
+  "p95_ms": 2.875,
+  "tokens": 0,
+  "cost": 0,
+  "failed": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48
+  ]
+}

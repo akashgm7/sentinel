@@ -1,0 +1,950 @@
+[
+  {
+    "id": 1,
+    "samples": [
+      {
+        "message": "checkout refused pool full",
+        "code": 503,
+        "ms": 12,
+        "trace": "test-0-12"
+      }
+    ],
+    "alert": true,
+    "answer": "Connection starvation"
+  },
+  {
+    "id": 2,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-1-20"
+      },
+      {
+        "message": "checkout refused pool full",
+        "code": 503,
+        "ms": 12,
+        "trace": "test-0-12"
+      }
+    ],
+    "alert": true,
+    "answer": "Connection starvation"
+  },
+  {
+    "id": 3,
+    "samples": [
+      {
+        "message": "checkout refused pool full after retry",
+        "code": 503,
+        "ms": 27,
+        "trace": "test-2-27"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-2-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Connection starvation"
+  },
+  {
+    "id": 4,
+    "samples": [
+      {
+        "message": "checkout-refused pool full",
+        "code": 503,
+        "ms": 14,
+        "trace": "test-3-14"
+      }
+    ],
+    "alert": true,
+    "answer": "Connection starvation"
+  },
+  {
+    "id": 5,
+    "samples": [
+      {
+        "message": "processor deadline exceeded",
+        "code": 504,
+        "ms": 320,
+        "trace": "test-4-320"
+      }
+    ],
+    "alert": true,
+    "answer": "Payment processor timeout"
+  },
+  {
+    "id": 6,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-5-20"
+      },
+      {
+        "message": "processor deadline exceeded",
+        "code": 504,
+        "ms": 320,
+        "trace": "test-4-320"
+      }
+    ],
+    "alert": true,
+    "answer": "Payment processor timeout"
+  },
+  {
+    "id": 7,
+    "samples": [
+      {
+        "message": "processor deadline exceeded after retry",
+        "code": 504,
+        "ms": 335,
+        "trace": "test-6-335"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-6-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Payment processor timeout"
+  },
+  {
+    "id": 8,
+    "samples": [
+      {
+        "message": "processor-deadline exceeded",
+        "code": 504,
+        "ms": 322,
+        "trace": "test-7-322"
+      }
+    ],
+    "alert": true,
+    "answer": "Payment processor timeout"
+  },
+  {
+    "id": 9,
+    "samples": [
+      {
+        "message": "heap watermark exceeded",
+        "code": 503,
+        "ms": 68,
+        "trace": "test-8-68"
+      }
+    ],
+    "alert": true,
+    "answer": "High memory pressure"
+  },
+  {
+    "id": 10,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-9-20"
+      },
+      {
+        "message": "heap watermark exceeded",
+        "code": 503,
+        "ms": 68,
+        "trace": "test-8-68"
+      }
+    ],
+    "alert": true,
+    "answer": "High memory pressure"
+  },
+  {
+    "id": 11,
+    "samples": [
+      {
+        "message": "heap watermark exceeded after retry",
+        "code": 503,
+        "ms": 83,
+        "trace": "test-10-83"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-10-40"
+      }
+    ],
+    "alert": true,
+    "answer": "High memory pressure"
+  },
+  {
+    "id": 12,
+    "samples": [
+      {
+        "message": "heap-watermark exceeded",
+        "code": 503,
+        "ms": 70,
+        "trace": "test-11-70"
+      }
+    ],
+    "alert": true,
+    "answer": "High memory pressure"
+  },
+  {
+    "id": 13,
+    "samples": [
+      {
+        "message": "scheduler saturated",
+        "code": 503,
+        "ms": 105,
+        "trace": "test-12-105"
+      }
+    ],
+    "alert": true,
+    "answer": "CPU saturation"
+  },
+  {
+    "id": 14,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-13-20"
+      },
+      {
+        "message": "scheduler saturated",
+        "code": 503,
+        "ms": 105,
+        "trace": "test-12-105"
+      }
+    ],
+    "alert": true,
+    "answer": "CPU saturation"
+  },
+  {
+    "id": 15,
+    "samples": [
+      {
+        "message": "scheduler saturated after retry",
+        "code": 503,
+        "ms": 120,
+        "trace": "test-14-120"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-14-40"
+      }
+    ],
+    "alert": true,
+    "answer": "CPU saturation"
+  },
+  {
+    "id": 16,
+    "samples": [
+      {
+        "message": "scheduler-saturated",
+        "code": 503,
+        "ms": 107,
+        "trace": "test-15-107"
+      }
+    ],
+    "alert": true,
+    "answer": "CPU saturation"
+  },
+  {
+    "id": 17,
+    "samples": [
+      {
+        "message": "issuer mismatch",
+        "code": 500,
+        "ms": 10,
+        "trace": "test-16-10"
+      }
+    ],
+    "alert": true,
+    "answer": "Invalid issuer configuration"
+  },
+  {
+    "id": 18,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-17-20"
+      },
+      {
+        "message": "issuer mismatch",
+        "code": 500,
+        "ms": 10,
+        "trace": "test-16-10"
+      }
+    ],
+    "alert": true,
+    "answer": "Invalid issuer configuration"
+  },
+  {
+    "id": 19,
+    "samples": [
+      {
+        "message": "issuer mismatch after retry",
+        "code": 500,
+        "ms": 25,
+        "trace": "test-18-25"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-18-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Invalid issuer configuration"
+  },
+  {
+    "id": 20,
+    "samples": [
+      {
+        "message": "issuer-mismatch",
+        "code": 500,
+        "ms": 12,
+        "trace": "test-19-12"
+      }
+    ],
+    "alert": true,
+    "answer": "Invalid issuer configuration"
+  },
+  {
+    "id": 21,
+    "samples": [
+      {
+        "message": "schema incompatible release v2",
+        "code": 500,
+        "ms": 15,
+        "trace": "test-20-15"
+      }
+    ],
+    "alert": true,
+    "answer": "Incompatible deployment"
+  },
+  {
+    "id": 22,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-21-20"
+      },
+      {
+        "message": "schema incompatible release v2",
+        "code": 500,
+        "ms": 15,
+        "trace": "test-20-15"
+      }
+    ],
+    "alert": true,
+    "answer": "Incompatible deployment"
+  },
+  {
+    "id": 23,
+    "samples": [
+      {
+        "message": "schema incompatible release v2 after retry",
+        "code": 500,
+        "ms": 30,
+        "trace": "test-22-30"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-22-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Incompatible deployment"
+  },
+  {
+    "id": 24,
+    "samples": [
+      {
+        "message": "schema-incompatible release v2",
+        "code": 500,
+        "ms": 17,
+        "trace": "test-23-17"
+      }
+    ],
+    "alert": true,
+    "answer": "Incompatible deployment"
+  },
+  {
+    "id": 25,
+    "samples": [
+      {
+        "message": "cache socket refused",
+        "code": 503,
+        "ms": 20,
+        "trace": "test-24-20"
+      }
+    ],
+    "alert": true,
+    "answer": "Cache unavailable"
+  },
+  {
+    "id": 26,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-25-20"
+      },
+      {
+        "message": "cache socket refused",
+        "code": 503,
+        "ms": 20,
+        "trace": "test-24-20"
+      }
+    ],
+    "alert": true,
+    "answer": "Cache unavailable"
+  },
+  {
+    "id": 27,
+    "samples": [
+      {
+        "message": "cache socket refused after retry",
+        "code": 503,
+        "ms": 35,
+        "trace": "test-26-35"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-26-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Cache unavailable"
+  },
+  {
+    "id": 28,
+    "samples": [
+      {
+        "message": "cache-socket refused",
+        "code": 503,
+        "ms": 22,
+        "trace": "test-27-22"
+      }
+    ],
+    "alert": true,
+    "answer": "Cache unavailable"
+  },
+  {
+    "id": 29,
+    "samples": [
+      {
+        "message": "statement took over budget",
+        "code": 200,
+        "ms": 280,
+        "trace": "test-28-280"
+      }
+    ],
+    "alert": true,
+    "answer": "Slow SQL query"
+  },
+  {
+    "id": 30,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-29-20"
+      },
+      {
+        "message": "statement took over budget",
+        "code": 200,
+        "ms": 280,
+        "trace": "test-28-280"
+      }
+    ],
+    "alert": true,
+    "answer": "Slow SQL query"
+  },
+  {
+    "id": 31,
+    "samples": [
+      {
+        "message": "statement took over budget after retry",
+        "code": 200,
+        "ms": 295,
+        "trace": "test-30-295"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-30-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Slow SQL query"
+  },
+  {
+    "id": 32,
+    "samples": [
+      {
+        "message": "statement-took over budget",
+        "code": 200,
+        "ms": 282,
+        "trace": "test-31-282"
+      }
+    ],
+    "alert": true,
+    "answer": "Slow SQL query"
+  },
+  {
+    "id": 33,
+    "samples": [
+      {
+        "message": "upstream bad response",
+        "code": 502,
+        "ms": 32,
+        "trace": "test-32-32"
+      }
+    ],
+    "alert": true,
+    "answer": "External dependency failure"
+  },
+  {
+    "id": 34,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-33-20"
+      },
+      {
+        "message": "upstream bad response",
+        "code": 502,
+        "ms": 32,
+        "trace": "test-32-32"
+      }
+    ],
+    "alert": true,
+    "answer": "External dependency failure"
+  },
+  {
+    "id": 35,
+    "samples": [
+      {
+        "message": "upstream bad response after retry",
+        "code": 502,
+        "ms": 47,
+        "trace": "test-34-47"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-34-40"
+      }
+    ],
+    "alert": true,
+    "answer": "External dependency failure"
+  },
+  {
+    "id": 36,
+    "samples": [
+      {
+        "message": "upstream-bad response",
+        "code": 502,
+        "ms": 34,
+        "trace": "test-35-34"
+      }
+    ],
+    "alert": true,
+    "answer": "External dependency failure"
+  },
+  {
+    "id": 37,
+    "samples": [
+      {
+        "message": "consumer lag rising",
+        "code": 429,
+        "ms": 70,
+        "trace": "test-36-70"
+      }
+    ],
+    "alert": true,
+    "answer": "Queue backlog"
+  },
+  {
+    "id": 38,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-37-20"
+      },
+      {
+        "message": "consumer lag rising",
+        "code": 429,
+        "ms": 70,
+        "trace": "test-36-70"
+      }
+    ],
+    "alert": true,
+    "answer": "Queue backlog"
+  },
+  {
+    "id": 39,
+    "samples": [
+      {
+        "message": "consumer lag rising after retry",
+        "code": 429,
+        "ms": 85,
+        "trace": "test-38-85"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-38-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Queue backlog"
+  },
+  {
+    "id": 40,
+    "samples": [
+      {
+        "message": "consumer-lag rising",
+        "code": 429,
+        "ms": 72,
+        "trace": "test-39-72"
+      }
+    ],
+    "alert": true,
+    "answer": "Queue backlog"
+  },
+  {
+    "id": 41,
+    "samples": [
+      {
+        "message": "token expired",
+        "code": 401,
+        "ms": 11,
+        "trace": "test-40-11"
+      }
+    ],
+    "alert": true,
+    "answer": "Expired service credential"
+  },
+  {
+    "id": 42,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-41-20"
+      },
+      {
+        "message": "token expired",
+        "code": 401,
+        "ms": 11,
+        "trace": "test-40-11"
+      }
+    ],
+    "alert": true,
+    "answer": "Expired service credential"
+  },
+  {
+    "id": 43,
+    "samples": [
+      {
+        "message": "token expired after retry",
+        "code": 401,
+        "ms": 26,
+        "trace": "test-42-26"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-42-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Expired service credential"
+  },
+  {
+    "id": 44,
+    "samples": [
+      {
+        "message": "token-expired",
+        "code": 401,
+        "ms": 13,
+        "trace": "test-43-13"
+      }
+    ],
+    "alert": true,
+    "answer": "Expired service credential"
+  },
+  {
+    "id": 45,
+    "samples": [
+      {
+        "message": "downstream circuit open",
+        "code": 502,
+        "ms": 95,
+        "trace": "test-44-95"
+      }
+    ],
+    "alert": true,
+    "answer": "Cascading dependency failure"
+  },
+  {
+    "id": 46,
+    "samples": [
+      {
+        "message": "warning unrelated retry",
+        "code": 200,
+        "ms": 20,
+        "trace": "test-45-20"
+      },
+      {
+        "message": "downstream circuit open",
+        "code": 502,
+        "ms": 95,
+        "trace": "test-44-95"
+      }
+    ],
+    "alert": true,
+    "answer": "Cascading dependency failure"
+  },
+  {
+    "id": 47,
+    "samples": [
+      {
+        "message": "downstream circuit open after retry",
+        "code": 502,
+        "ms": 110,
+        "trace": "test-46-110"
+      },
+      {
+        "message": "dependency failing",
+        "code": 503,
+        "ms": 40,
+        "trace": "test-46-40"
+      }
+    ],
+    "alert": true,
+    "answer": "Cascading dependency failure"
+  },
+  {
+    "id": 48,
+    "samples": [
+      {
+        "message": "downstream-circuit open",
+        "code": 502,
+        "ms": 97,
+        "trace": "test-47-97"
+      }
+    ],
+    "alert": true,
+    "answer": "Cascading dependency failure"
+  },
+  {
+    "id": 49,
+    "samples": [
+      {
+        "message": "OK",
+        "code": 200,
+        "ms": 12,
+        "trace": "test-48-12"
+      }
+    ],
+    "alert": false,
+    "answer": null
+  },
+  {
+    "id": 50,
+    "samples": [
+      {
+        "message": "unexpected failure",
+        "code": 500,
+        "ms": 15,
+        "trace": "test-49-15"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  },
+  {
+    "id": 51,
+    "samples": [
+      {
+        "message": "checkout refused pool full",
+        "code": 503,
+        "ms": 12,
+        "trace": "test-0-12"
+      },
+      {
+        "message": "processor deadline exceeded",
+        "code": 504,
+        "ms": 320,
+        "trace": "test-4-320"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  },
+  {
+    "id": 52,
+    "samples": [
+      {
+        "message": "OK",
+        "code": 200,
+        "ms": 13,
+        "trace": "test-51-13"
+      }
+    ],
+    "alert": false,
+    "answer": null
+  },
+  {
+    "id": 53,
+    "samples": [
+      {
+        "message": "unexpected failure",
+        "code": 500,
+        "ms": 16,
+        "trace": "test-52-16"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  },
+  {
+    "id": 54,
+    "samples": [
+      {
+        "message": "processor deadline exceeded",
+        "code": 504,
+        "ms": 320,
+        "trace": "test-4-320"
+      },
+      {
+        "message": "heap watermark exceeded",
+        "code": 503,
+        "ms": 68,
+        "trace": "test-8-68"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  },
+  {
+    "id": 55,
+    "samples": [
+      {
+        "message": "OK",
+        "code": 200,
+        "ms": 14,
+        "trace": "test-54-14"
+      }
+    ],
+    "alert": false,
+    "answer": null
+  },
+  {
+    "id": 56,
+    "samples": [
+      {
+        "message": "unexpected failure",
+        "code": 500,
+        "ms": 17,
+        "trace": "test-55-17"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  },
+  {
+    "id": 57,
+    "samples": [
+      {
+        "message": "heap watermark exceeded",
+        "code": 503,
+        "ms": 68,
+        "trace": "test-8-68"
+      },
+      {
+        "message": "scheduler saturated",
+        "code": 503,
+        "ms": 105,
+        "trace": "test-12-105"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  },
+  {
+    "id": 58,
+    "samples": [
+      {
+        "message": "OK",
+        "code": 200,
+        "ms": 15,
+        "trace": "test-57-15"
+      }
+    ],
+    "alert": false,
+    "answer": null
+  },
+  {
+    "id": 59,
+    "samples": [
+      {
+        "message": "unexpected failure",
+        "code": 500,
+        "ms": 18,
+        "trace": "test-58-18"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  },
+  {
+    "id": 60,
+    "samples": [
+      {
+        "message": "scheduler saturated",
+        "code": 503,
+        "ms": 105,
+        "trace": "test-12-105"
+      },
+      {
+        "message": "issuer mismatch",
+        "code": 500,
+        "ms": 10,
+        "trace": "test-16-10"
+      }
+    ],
+    "alert": true,
+    "answer": null
+  }
+]

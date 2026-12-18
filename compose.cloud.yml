@@ -1,0 +1,7 @@
+services:
+  app:
+    build:
+      secrets: [trust]
+secrets:
+  trust:
+    file: /etc/ssl/certs/ca-certificates.crt
