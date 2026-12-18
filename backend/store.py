@@ -8,9 +8,10 @@ from alembic.migration import MigrationContext
 from alembic.operations import Operations
 from argon2 import PasswordHasher
 
-engine = sa.create_engine(
-    os.getenv("DATABASE_URL", "sqlite:///sentinel.db"), pool_pre_ping=True
-)
+database_url = os.getenv("DATABASE_URL", "sqlite:///sentinel.db")
+if database_url.startswith(("postgres://", "postgresql://")):
+    database_url = "postgresql+psycopg://" + database_url.split("://", 1)[1]
+engine = sa.create_engine(database_url, pool_pre_ping=True)
 meta = sa.MetaData()
 items = sa.Table(
     "records",

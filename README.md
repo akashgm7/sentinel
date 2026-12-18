@@ -1,18 +1,26 @@
 # SENTINEL
 **Autonomous AI Incident Investigation & Recovery Platform**
 
-An on-call engineer needs to distinguish failures, check evidence, and demonstrate that mitigation worked. Sentinel is a private training lab for practicing that loop on a simulated commerce stack. It never acts on host infrastructure. The default RULE-BASED DEMO costs nothing and uses no model API.
+Sentinel measures its own HTTP traffic, process resources and database timing. The **Operations** page uses rolling nearest-neighbor anomaly detection and threshold checks. Optional integrations monitor authorized HTTPS services, deliver Slack alerts and generate trace-linked AI assessments. A separate sandbox supports failure injection and approval-gated recovery drills.
 
-![Live telemetry](screenshots/overview.png)
+![Measured operations](screenshots/operations.png)
+
+## Check your running service
+
+Sign in and click **Test live request**. Match the response ID with Incoming requests. Click again to see a different ID. Check [Operations](OPERATIONS.md) for metrics, deployment limits and optional integrations. Existing Render services with automatic deployment disabled need **Manual Deploy → Deploy latest commit**. Free Render storage can reset during a deploy. Export any important incident reports first.
+
+## Training sandbox
+
+![Sandbox telemetry](screenshots/overview.png)
 ![Payment investigation](screenshots/investigation.png)
 
 ## Temporary live demo on Render
 
 [Deploy on Render](https://render.com/deploy?repo=https://github.com/akashgm7/sentinel)
 
-Sign in to Render, grant access to this repository if prompted, and review the Blueprint. It requests one free Docker web service. Choose a unique, strong ENGINEER_PASSWORD in Render and confirm the plan is Free before deploying. If the direct link cannot access the repository, use New → Blueprint in the Render dashboard and select this repository on main. After the service becomes Live, open the URL Render assigns, select Engineer, and enter that password. Click Run Live Incident Demo and follow the investigation through approval and verification.
+Sign in to Render, grant access to this repository if prompted, and review the Blueprint. It requests one free Docker web service. Choose a unique, strong ENGINEER_PASSWORD in Render and confirm the plan is Free before deploying. If the direct link cannot access the repository, use New → Blueprint in the Render dashboard and select this repository on main. After the service becomes Live, open the URL Render assigns, select Engineer, and enter that password. Use Operations for real measurements. For a separate training exercise open Simulator and click Run Live Incident Demo.
 
-The web address is publicly reachable. Passwordless login is disabled on Render. Only use synthetic test data. The free instance can sleep and SQLite history can disappear on restart or redeployment. The model stays offline. Do not add provider keys to this deployment. Delete the service from Render after the test. Local setup instructions below apply only to the private Docker version.
+The web address is publicly reachable. Passwordless login is disabled on Render. Keep training data synthetic. The free instance can sleep and SQLite history can disappear on restart or redeployment. Local anomaly detection runs by default. Generative summaries stay off until explicitly configured. Delete the service from Render after the test. Local setup instructions below apply only to the private Docker version.
 
 ## Windows 11 quick start
 1. Install Docker Desktop with WSL 2 support. Start Docker Desktop in Linux containers mode. Extract the ZIP. Open PowerShell in the folder containing start.ps1.
@@ -85,4 +93,4 @@ API reference at /docs. Send X-Sentinel header with value 1 on POST and retain t
 Default PROVIDER=offline. Configure in .env for Compose or export server environment variables for Lite, then restart. Select gemini, ollama or openai and set MODEL to an actual supported model ID. For hosted providers set MODEL_KEY privately. For a compatible endpoint set MODEL_URL to its HTTPS OpenAI-compatible base including the version path. Gemini uses its OpenAI compatibility endpoint. For Ollama use Lite on the same host with Ollama running on loopback port 11434 and a pulled model supporting JSON. The container's loopback does not reach your host. MAX_TOKENS caps output and USD_PER_MILLION is a blended estimate. Test provider in Settings as Administrator only when authorized to incur usage. Calls can transmit sandbox evidence and seeded runbooks. Live summaries must cite a known trace. Rules control diagnosis and action eligibility in every mode. Provider failures show a fallback warning. No live inference was verified.
 
 ## Evidence and scope
-See [architecture](ARCHITECTURE.md), [security](SECURITY.md), [tests](TEST_REPORT.md), [benchmark](BENCHMARKS.md), [acceptance](PROJECT_STATUS.md), [interview](INTERVIEW_GUIDE.md), and [résumé](RESUME_PROJECT.md). This is a single-worker portfolio lab. Future work includes trained semantic embeddings, durable worker leases, independent evaluation data, provider comparisons, credential rotation, and broader UI controls.
+See [architecture](ARCHITECTURE.md), [security](SECURITY.md), [tests](TEST_REPORT.md), [benchmark](BENCHMARKS.md), [acceptance](PROJECT_STATUS.md), [interview](INTERVIEW_GUIDE.md), and [résumé](RESUME_PROJECT.md). This is a single-worker monitor with a training lab. Future work includes trained semantic embeddings, durable worker leases, independent evaluation data, provider comparisons, credential rotation, and broader UI controls.

@@ -17,6 +17,7 @@ jobs:
       - run: ruff check backend tests && python -m pytest -q
       - run: npm ci && npm run lint && npm test && npm run build
         working-directory: frontend
+      - run: PYTHONPATH=. python tests/hosted_smoke.py
       - run: python -m playwright install --with-deps chromium
       - run: |
           uvicorn backend.main:app &

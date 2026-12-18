@@ -199,3 +199,120 @@ def test_ambiguous_and_empty(monkeypatch):
     monkeypatch.setattr(knowledge, "rows", lambda kind: [])
     assert not knowledge.search("no documents")
     assert not knowledge.rank([dict(message="unclassified failure", bad=True)])
+
+
+def test_live_http_incident(monkeypatch):
+    from backend import operations
+    from backend.store import rows
+
+    # This test advances ten-second windows in milliseconds. Isolate HTTP failures from process CPU quantization.
+    monkeypatch.setattr(operations.process, "cpu_percent", lambda: 1.0)
+
+    with TestClient(
+        app, headers={"x-sentinel": "1"}, raise_server_exceptions=False
+    ) as c:
+        path = "/api/v1/operations"
+        assert c.get(path).status_code == 401
+        c.post("/api/v1/login", json={"role": "Engineer"})
+        result = c.get(path + "/check?private=hidden")
+        request_id = result.headers["x-request-id"]
+        assert result.json()["trace"] == request_id
+        logs = c.get(path).json()["logs"]
+        assert any(
+            x["trace"] == request_id and x["route"] == path + "/check" for x in logs
+        )
+        assert "hidden" not in str(logs)
+
+        def broken():
+            raise RuntimeError("test failure")
+
+        with monkeypatch.context() as m:
+            m.setattr(operations, "snapshot", broken)
+            for _ in range(3):
+                for _ in range(2):
+                    assert c.get(path).status_code == 500
+                c.portal.call(operations.sample_runtime)
+        cases = rows("live_case")
+        assert len(cases) == 1 and cases[0]["status"] == "Open"
+        assert cases[0]["evidence"][0]["errors"] >= 2
+        for _ in range(2):
+            c.get("/health")
+            c.portal.call(operations.sample_runtime)
+        case = c.get(path).json()["cases"][0]
+        assert case["status"] == "Resolved" and len(case["verification"]) == 2
+        assert not any(x["id"] == case["id"] for x in rows("incident"))
+        c.post("/api/v1/login", json={"role": "Viewer"})
+        assert c.post(path + "/" + case["id"] + "/investigate").status_code == 403
+
+
+def test_learning_and_public_addresses(monkeypatch):
+    import pytest
+
+    from backend import operations, targets
+
+    for addr in [
+        "127.0.0.1",
+        "169.254.169.254",
+        "10.1.1.1",
+        "::1",
+        "::ffff:127.0.0.1",
+        "ff02::1",
+    ]:
+        assert not targets.public_ip(addr)
+    for url in [
+        "http://example.org",
+        "https://example.org/?token=1",
+        "https://user@example.org/",
+        "https://localhost:8000",
+    ]:
+        import json
+
+        monkeypatch.setenv("MONITOR_TARGETS", json.dumps({"api": url}))
+        with pytest.raises(ValueError):
+            targets.load_targets()
+    baseline = dict(cpu=2, rss=120, db=2, disk=10)
+    assert operations.anomaly(baseline, [baseline] * 17) is None
+    assert operations.anomaly(baseline, [baseline] * 18)["score"] == 0
+    surge = operations.anomaly(dict(baseline, db=100), [baseline] * 18)
+    assert surge["driver"] == "db" and surge["score"] > 6
+
+
+def test_live_model_grounding(monkeypatch):
+    import asyncio
+    import json
+
+    import httpx
+
+    from backend import operations, provider
+
+    monkeypatch.setattr(provider, "name", "ollama")
+    monkeypatch.setattr(provider, "model", "test-double")
+    sample = dict(
+        ts=1,
+        trace="abc",
+        cpu=99,
+        signal="CPU high",
+        name="private",
+        examples=["secret"],
+    )
+    output = dict(
+        summary="CPU elevated",
+        trace="abc",
+        hypothesis="Unknown",
+        next_check="Compare runtime history",
+    )
+
+    async def post(self, url, **kwargs):
+        assert "private" not in str(kwargs["json"]) and "secret" not in str(
+            kwargs["json"]
+        )
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={"choices": [{"message": {"content": json.dumps(output)}}]},
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    assert asyncio.run(operations.investigate({"evidence": [sample]}))["trace"] == "abc"
+    output["trace"] = "invented"
+    assert asyncio.run(operations.investigate({"evidence": [sample]}))["error"]

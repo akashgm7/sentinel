@@ -38,6 +38,7 @@ import "@xyflow/react/dist/style.css";
 import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono";
 import "./style.css";
+import { Operations } from "./operations";
 const pages = [
   "Overview",
   "Infrastructure",
@@ -53,6 +54,7 @@ const pages = [
   "Reports",
   "Audit",
   "Settings",
+  "Operations",
 ];
 const icons = [
   LayoutDashboard,
@@ -69,6 +71,7 @@ const icons = [
   Files,
   History,
   Settings,
+  Radio,
 ];
 const client = new QueryClient();
 const prefix = "/api/v1/";
@@ -95,8 +98,8 @@ async function api(path: string, body?: Row) {
   return res.json();
 }
 function App() {
-  const [, page = "Overview", id] = useLocation().pathname.split("/");
-  const tab = page || "Overview",
+  const [, page = "Operations", id] = useLocation().pathname.split("/");
+  const tab = page || "Operations",
     nav = useNavigate();
   const {
     data: d,
@@ -105,7 +108,7 @@ function App() {
   } = useQuery({
     queryKey: ["state"],
     queryFn: () => api("state"),
-    refetchInterval: 4000,
+    refetchInterval: tab === "Operations" ? 60000 : 4000,
   });
   const [live, setLive] = useState(false),
     [msg, setMsg] = useState(""),
@@ -122,10 +125,14 @@ function App() {
       ws = new WebSocket(
         (location.protocol === "https:" ? "wss://" : "ws://") +
           location.host +
-          "/stream",
+          (tab === "Operations" ? "/stream?view=operations" : "/stream"),
       );
       ws.onopen = () => setLive(true);
-      ws.onmessage = () => refetch();
+      ws.onmessage = () => {
+        if (tab === "Operations")
+          client.invalidateQueries({ queryKey: ["operations"] });
+        else refetch();
+      };
       ws.onclose = () => {
         setLive(false);
         if (!done) timer = window.setTimeout(connect, 2000);
@@ -137,7 +144,7 @@ function App() {
       clearTimeout(timer);
       ws.close();
     };
-  }, [d?.role, refetch]);
+  }, [d?.role, refetch, tab]);
   useEffect(() => {
     function keys(e: KeyboardEvent) {
       if (e.ctrlKey && e.key === "k") {
@@ -163,8 +170,10 @@ function App() {
       await refetch();
       if (path === "inject" || path.endsWith("/replay"))
         nav("/Investigation/" + result);
-      else if (path === "logout" || path === "login") nav("/");
-      else
+      else if (path === "logout" || path === "login") {
+        client.removeQueries({ queryKey: ["operations"] });
+        nav("/");
+      } else
         setMsg(
           path === "provider"
             ? JSON.stringify(result)
@@ -232,7 +241,15 @@ function App() {
       {toast}
       <aside>
         {brand}
-        {pages.map((p, j) => {
+        <Link
+          title="Operations"
+          className={tab === "Operations" ? "selected" : ""}
+          to="/Operations"
+        >
+          <Radio />
+          <span>Operations</span>
+        </Link>
+        {pages.slice(0, -1).map((p, j) => {
           const Icon = icons[j];
           return (
             <div key={p}>
@@ -241,9 +258,9 @@ function App() {
                   {
                     (
                       {
-                        0: "Workspace",
-                        4: "Operations",
-                        9: "Sandbox",
+                        0: "Sandbox",
+                        4: "Diagnostics",
+                        9: "Training",
                         12: "System",
                       } as Row
                     )[j]
@@ -277,7 +294,9 @@ function App() {
             >
               <PanelLeft />
             </button>
-            <span className="hide">Sandbox</span>
+            <span className="hide">
+              {tab === "Operations" ? "Live monitoring" : "Sandbox"}
+            </span>
             <ChevronRight />
             {tab}
           </div>
@@ -302,13 +321,15 @@ function App() {
             <div>
               <h1>{tab === "Overview" ? "System overview" : tab}</h1>
               <small>
-                {d.provider === "offline"
-                  ? "RULE-BASED DEMO"
-                  : d.provider + " · " + d.model}
-                　/　Local sandbox
+                {tab === "Operations"
+                  ? "Measured service data"
+                  : d.provider === "offline"
+                    ? "RULE-BASED DEMO"
+                    : d.provider + " · " + d.model}
+                {tab === "Operations" ? "" : " / Simulation"}
               </small>
             </div>
-            {edit && (
+            {edit && tab !== "Operations" && (
               <button
                 disabled={busy}
                 className="primary"
@@ -321,7 +342,9 @@ function App() {
               </button>
             )}
           </div>
-          {tab === "Overview" || tab === "Metrics" ? (
+          {tab === "Operations" ? (
+            <Operations api={api} edit={edit} />
+          ) : tab === "Overview" || tab === "Metrics" ? (
             <Dashboard data={d} metrics={tab === "Metrics"} />
           ) : (
             <Workspace {...{ d, tab, id, run, edit, busy }} />
@@ -537,7 +560,8 @@ function Workspace({ d, tab, id, run, edit, busy }: Row) {
                 {j + 1}. {c.cause}
               </h3>
               <code>{c.trace}</code>
-              <p>{c.prevent}</p><small>{c.citation}</small>
+              <p>{c.prevent}</p>
+              <small>{c.citation}</small>
               <h2>{c.action}</h2>
               <p>
                 Low risk · {i.service} sandbox only. Clears the simulated fault.
@@ -563,7 +587,8 @@ function Workspace({ d, tab, id, run, edit, busy }: Row) {
           {done && action(i, "replay", "Replay incident")}
           {i.checks?.map((x: Row) => (
             <p key={x.trace}>
-              {x.bad ? "Failed" : <CheckCircle2 />} {x.service} · {x.code} · {x.ms} ms
+              {x.bad ? "Failed" : <CheckCircle2 />} {x.service} · {x.code} ·{" "}
+              {x.ms} ms
             </p>
           ))}
           {i.model && (

@@ -16,3 +16,4 @@ playwright
 reportlab
 pypdf
 websockets
+psutil

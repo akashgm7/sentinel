@@ -480,3 +480,5 @@ p svg {
     opacity: 1 !important;
   }
 }
+.Healthy { color: #51dbab; background: #102d26; }
+.Stale,.Degraded { color: #ff8282; background: #381d27; }

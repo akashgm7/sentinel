@@ -24,6 +24,13 @@ with sync_playwright() as p:
         page.screenshot(path="screenshots/" + name + ".png", full_page=True)
 
     click("Enter demo")
+    wait("Runtime history")
+    page.get_by_text("Process CPU",exact=True).wait_for()
+    click("Test live request")
+    page.get_by_text("ms round trip").first.wait_for()
+    page.get_by_text("/api/v1/operations/check").first.wait_for()
+    snap("operations")
+    click("Overview")
     wait("All operational")
     snap("overview")
     click("Simulator")

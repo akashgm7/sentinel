@@ -30,3 +30,9 @@ The API loop covers all 12 scenarios, invalid and replayed approvals, PDF signat
 
 ## Unverified and partial
 Windows scripts, GitHub-hosted CI, database outage handling, hostile PDF resilience, live model quality and billing, and all-page accessibility remain unverified. Browser tests cover Chromium only. No production security or load test was performed. The lab uses in-process routes, synthetic resource counters, feature hashing and fixed signatures. No learned semantic retrieval or live-provider comparison was evaluated. Reporting, settings, agent analytics and log exploration have fewer controls than the full brief. Graph events are persisted but interrupted runs need manual retry. Only four read-only MCP tools are registered. Recovery is exclusively a backend operation.
+
+## Self-monitoring update
+
+The expanded suite ran 11 passing Pytest tests and two passing frontend tests. Ruff, ESLint, TypeScript, the production bundle and hosted-mode TestClient smoke test passed. Chromium exercised Operations and the sandbox payment workflow. A separate browser check matched two unique request IDs in the HTTP response header, dashboard and request log. The live layout fit 1366, 768 and 390 pixel widths. After warm-up the local neighbor detector scored observed process windows.
+
+On a disposable test instance, an injected handler exception generated server errors. The collector opened one case over three consecutive failing windows and resolved it after two healthy windows. Rapidly advancing time windows initially distorted the CPU metric. This HTTP-specific test fixes the CPU input to isolate the error-rate signal. Other checks cover the learning threshold, invalid destinations, role denial, redacted model inputs and rejection of an invented citation. The model transport was mocked. No external model calls, Slack deliveries, live external probes or remote Render rollout were verified.

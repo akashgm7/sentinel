@@ -37,3 +37,9 @@ Docker CA and non-root ownership fixes applied. Compose and pgvector validated w
 | Documentation completed | PASS | README and supporting guides |
 | Known limitations documented | PASS | TEST_REPORT.md and SECURITY.md |
 | Project packaged for download | PASS | ZIP CRC and selected source bytes verified |
+
+## Self-monitoring release
+
+- PASS — Measured process and database samples, request latency, correlation, learned anomaly scores and separate live incident lifecycle.
+- PASS — Chromium Operations screen and authenticated test requests, sandbox regression, hosted-mode smoke, 11 backend and 2 frontend tests.
+- NOT VERIFIED — Cloud model responses, Slack delivery, authorized external probes, durable hosted PostgreSQL and deployment on the user's Render account. See OPERATIONS.md.

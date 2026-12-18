@@ -6,6 +6,7 @@ import logging
 import os
 import secrets
 import textwrap
+import time
 from contextlib import asynccontextmanager
 from typing import Literal
 
@@ -18,12 +19,13 @@ from fastapi import (
     Response,
     UploadFile,
     WebSocket,
+    WebSocketDisconnect,
 )
 from fastapi.staticfiles import StaticFiles
 from prometheus_client import generate_latest
 from pydantic import BaseModel, Field
 
-from . import knowledge, lab, provider, workflow
+from . import knowledge, lab, operations, provider, workflow
 from .store import audit, delete, digest, get, hasher, migrate, now, put, rows
 
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -71,9 +73,16 @@ async def lifespan(app):
         if i["status"] in ["Running", "Verifying"]:
             put("incident", dict(i, status="Failed"))
     await lab.monitor()
+    await operations.sample_runtime(startup=True)
+    probes = asyncio.create_task(operations.probe_loop())
+    collector = asyncio.create_task(operations.run())
     task = asyncio.create_task(tick())
     app.state.worker = task
     yield
+    probes.cancel()
+    collector.cancel()
+    for delivery in list(operations.jobs):
+        delivery.cancel()
     task.cancel()
     for j in list(jobs.values()):
         j.cancel()
@@ -121,7 +130,16 @@ async def guard(request, call_next):
         return Response(status_code=403)
     if int(request.headers.get("content-length", "0")) > 1100000:
         return Response(status_code=413)
-    r = await call_next(request)
+    trace = secrets.token_hex(16)
+    request.state.trace = trace
+    started = time.monotonic()
+    try:
+        r = await call_next(request)
+    except Exception:
+        operations.record(request, 500, started, trace)
+        raise
+    operations.record(request, r.status_code, started, trace)
+    r.headers["X-Request-ID"] = trace
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["X-Frame-Options"] = "DENY"
     r.headers["Cache-Control"] = "no-store"
@@ -132,6 +150,7 @@ async def guard(request, call_next):
 def ready():
     require(
         not app.state.worker.done()
+        and now() - operations.last_success < 45
         and rows("batch", 1)
         and now() - rows("batch", 1)[0]["ts"] < 15,
         503,
@@ -140,7 +159,9 @@ def ready():
 
 
 @app.get("/metrics")
-def prometheus():
+def prometheus(request: Request):
+    if render_host:
+        user(request)
     return Response(generate_latest(), media_type="text/plain")
 
 
@@ -217,13 +238,24 @@ async def stream(ws: WebSocket):
         return await ws.close()
     await ws.accept()
     last = ""
-    while session(ws):
-        key = rows("audit", 1)[0]["id"] + rows("batch", 1)[0]["id"]
-        if key != last:
-            await ws.send_json({"revision": key})
-            last = key
-        await asyncio.sleep(0.5)
-    await ws.close()
+    try:
+        while session(ws):
+            if ws.query_params.get("view") == "operations":
+                key = str(operations.last_success)
+            else:
+                key = rows("audit", 1)[0]["id"] + rows("batch", 1)[0]["id"]
+            if key != last:
+                await ws.send_json({"revision": key})
+                last = key
+            try:
+                message = await asyncio.wait_for(ws.receive(), timeout=1)
+                if message["type"] == "websocket.disconnect":
+                    return
+            except TimeoutError:
+                pass
+        await ws.close()
+    except WebSocketDisconnect:
+        return
 
 
 class Injection(BaseModel):
@@ -478,6 +510,40 @@ def evaluate(role=Depends(editor)):
     result = put("run", evaluate())
     audit(role, "Offline evaluation")
     return result
+
+
+@api.get("/operations/check")
+async def check_live(request: Request, role=Depends(user)):
+    started = time.monotonic()
+    latest = rows("runtime", 1)
+    require(latest and now() - latest[0]["ts"] < 45, 503)
+    return dict(
+        trace=request.state.trace,
+        db_ms=round((time.monotonic() - started) * 1000, 2),
+        ts=now(),
+    )
+
+
+@api.get("/operations")
+async def live_state(role=Depends(user)):
+    return operations.snapshot()
+
+
+@api.post("/operations/{id}/investigate")
+async def live_analysis(id: str, role=Depends(editor)):
+    require(provider.name != "offline", 409)
+    require(not operations.lock.locked(), 429)
+    async with operations.lock:
+        case = get("live_case", id)
+        require(case, 404)
+        if case.get("analysis", {}).get("summary"):
+            return case["analysis"]
+        require(now() - case.get("attempt", 0) >= 60, 429)
+        put("live_case", dict(case, attempt=now()))
+        result = await operations.investigate(case)
+        put("live_case", dict(get("live_case", id), analysis=result))
+        audit(role, "Live analysis " + result["provider"], id)
+        return result
 
 
 app.include_router(api)
